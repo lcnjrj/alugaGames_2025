@@ -1,0 +1,49 @@
+/**
+ * Alterna o status de aluguel/devolução de um jogo.
+ * @param {number} id - O ID numérico do jogo (1, 2, ou 3).
+ */
+function alterarStatus(id) {
+    // 1. Constrói o ID completo do elemento <li> do jogo.
+    const idJogo = `game-${id}`;
+    
+    // 2. Obtém o elemento <li> pai usando o ID.
+    const gameElement = document.getElementById(idJogo);
+    
+    // Verifica se o elemento foi encontrado.
+    if (!gameElement) {
+        console.error(`Elemento com ID ${idJogo} não encontrado.`);
+        return;
+    }
+
+    // 3. Encontra o botão (tag <a>) e a div da imagem dentro do <li>.
+    const button = gameElement.querySelector('.dashboard__item__button');
+    const imageContainer = gameElement.querySelector('.dashboard__item__img');
+
+    // 4. Lógica de Alternância (Alugar <-> Devolver)
+
+    // Verifica se o botão possui a classe de "Devolver" (Jogo Alugado)
+    if (button.classList.contains('dashboard__item__button--return')) {
+        // AÇÃO: DEVOLVER (Mudar para ALUGAR)
+        
+        // Remove a classe de devolução do botão e aplica a classe padrão.
+        button.classList.remove('dashboard__item__button--return');
+        button.textContent = 'Alugar'; // Muda o texto do botão
+
+        // Remove a classe de "alugado" da div da imagem para remover a sobreposição escura.
+        imageContainer.classList.remove('dashboard__item__img--rented');
+        
+        console.log(`Jogo ${id} DEVOLVIDO (Disponível).`);
+        
+    } else {
+        // AÇÃO: ALUGAR (Mudar para DEVOLVER)
+        
+        // Aplica a classe de devolução ao botão (que muda a cor para preto).
+        button.classList.add('dashboard__item__button--return');
+        button.textContent = 'Devolver'; // Muda o texto do botão
+
+        // Adiciona a classe de "alugado" à div da imagem (que aplica o overlay escuro).
+        imageContainer.classList.add('dashboard__item__img--rented');
+
+        console.log(`Jogo ${id} ALUGADO (Indisponível).`);
+    }
+}

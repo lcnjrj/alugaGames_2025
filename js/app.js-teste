@@ -1,0 +1,45 @@
+
+function alterarStatusBotao(id){
+    let botao = document.getElementById(`game-${id}`)
+    if (botao.classList.contains('dashboard__item__button')) {
+        botao.classList.remove('dashboard__item__button');
+        botao.classList.add('dashboard__item__button dashboard__item__button--return');
+    }
+    else{
+        botao.classList.remove('dashboard__item__button');
+        botao.classList.add('dashboard__item__button dashboard__item__button--return');
+    }
+}
+
+function alterarStatusBotao(id){
+    let botao = document.getElementById(`game-${id}`)
+    if (botao.classList.contains('dashboard__item__button')) {
+        botao.classList.remove('dashboard__item__button');
+        botao.classList.add('dashboard__item__button dashboard__item__button--return');
+    }
+    else{
+        botao.classList.remove('dashboard__item__button');
+        botao.classList.add('dashboard__item__button dashboard__item__button--return');
+    }
+}
+
+function alterarStatusBotao(id){
+    let botao = document.getElementById(`game-${id}`)
+    if (botao.classList.contains('dashboard__item__button')) {
+        botao.classList.remove('dashboard__item__button');
+        botao.classList.add('dashboard__item__button dashboard__item__button--return');
+    }
+    else{
+        botao.classList.remove('dashboard__item__button');
+        botao.classList.add('dashboard__item__button dashboard__item__button--return');
+    }
+}
+
+function reiniciar(){
+    document.getElementById('quantidade').value = '';
+    document.getElementById('de').value = '';
+    document.getElementById('ate').value = '';
+    document.getElementById('resultado').innerHTML = '<label class="texto__paragrafo">Números sorteados:  nenhum até agora</label>';
+
+    alterarStatusBotao();
+}
